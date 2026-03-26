@@ -1,0 +1,1130 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Altice Portugal Strategic Analysis 2025-2028 | Magnifi AI</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script>
+tailwind.config = {
+theme: {
+extend: {
+colors: {
+primary: '#6366f1',
+primaryDark: '#4f46e5',
+secondary: '#0ea5e9',
+accent: '#f59e0b',
+dark: '#0a0a0f',
+darkLight: '#12121a',
+card: '#1a1a25'
+},
+fontFamily: {
+display: ['Space Grotesk', 'sans-serif'],
+body: ['Inter', 'sans-serif']
+}
+}
+}
+}
+</script>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+font-family: 'Inter', sans-serif;
+background: #0a0a0f;
+color: #ffffff;
+line-height: 1.7;
+overflow-x: hidden;
+}
+.gradient-text {
+background: linear-gradient(135deg, #6366f1, #0ea5e9, #f59e0b);
+-webkit-background-clip: text;
+-webkit-text-fill-color: transparent;
+background-clip: text;
+background-size: 200% 200%;
+animation: gradientShift 8s ease infinite;
+}
+@keyframes gradientShift {
+0%, 100% { background-position: 0% 50%; }
+50% { background-position: 100% 50%; }
+}
+.glass {
+background: rgba(255, 255, 255, 0.03);
+backdrop-filter: blur(20px);
+border: 1px solid rgba(255, 255, 255, 0.08);
+}
+.glass-strong {
+background: rgba(255, 255, 255, 0.05);
+backdrop-filter: blur(30px);
+border: 1px solid rgba(255, 255, 255, 0.1);
+}
+.blob {
+position: fixed;
+border-radius: 50%;
+filter: blur(100px);
+opacity: 0.3;
+animation: float 25s ease-in-out infinite;
+pointer-events: none;
+z-index: 0;
+}
+.blob-1 { width: 700px; height: 700px; background: #6366f1; top: -300px; right: -200px; }
+.blob-2 { width: 600px; height: 600px; background: #0ea5e9; bottom: -200px; left: -200px; animation-delay: -8s; }
+.blob-3 { width: 500px; height: 500px; background: #f59e0b; top: 40%; left: 30%; animation-delay: -15s; }
+@keyframes float {
+0%, 100% { transform: translate(0, 0) scale(1); }
+33% { transform: translate(50px, -50px) scale(1.1); }
+66% { transform: translate(-30px, 30px) scale(0.95); }
+}
+.nav-scrolled {
+background: rgba(10, 10, 15, 0.95);
+backdrop-filter: blur(20px);
+border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+.nav-link {
+position: relative;
+}
+.nav-link::after {
+content: '';
+position: absolute;
+bottom: -4px;
+left: 0;
+width: 0;
+height: 2px;
+background: linear-gradient(90deg, #6366f1, #0ea5e9);
+transition: width 0.3s ease;
+}
+.nav-link:hover::after { width: 100%; }
+.hero-grid {
+background-image:
+linear-gradient(rgba(99, 102, 241, 0.03) 1px, transparent 1px),
+linear-gradient(90deg, rgba(99, 102, 241, 0.03) 1px, transparent 1px);
+background-size: 80px 80px;
+}
+.stat-card {
+transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+.stat-card:hover {
+transform: translateY(-12px) scale(1.03);
+border-color: rgba(99, 102, 241, 0.4);
+box-shadow: 0 20px 60px rgba(99, 102, 241, 0.2);
+}
+.card-hover {
+transition: all 0.4s ease;
+}
+.card-hover:hover {
+transform: translateY(-6px);
+border-color: rgba(99, 102, 241, 0.4);
+}
+.progress-bar-fill {
+transition: width 1.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.pulse-dot {
+animation: pulse 2s ease-in-out infinite;
+}
+@keyframes pulse {
+0%, 100% { opacity: 1; transform: scale(1); }
+50% { opacity: 0.5; transform: scale(1.3); }
+}
+.arrow-bounce {
+animation: arrowBounce 2s ease-in-out infinite;
+}
+@keyframes arrowBounce {
+0%, 100% { transform: translateX(0); }
+50% { transform: translateX(12px); }
+}
+.badge {
+display: inline-flex;
+align-items: center;
+gap: 0.5rem;
+padding: 0.375rem 0.875rem;
+border-radius: 9999px;
+font-size: 0.7rem;
+font-weight: 600;
+text-transform: uppercase;
+letter-spacing: 0.05em;
+}
+.badge-primary {
+background: rgba(99, 102, 241, 0.15);
+color: #6366f1;
+border: 1px solid rgba(99, 102, 241, 0.3);
+}
+.badge-success {
+background: rgba(34, 197, 94, 0.15);
+color: #22c55e;
+border: 1px solid rgba(34, 197, 94, 0.3);
+}
+.badge-warning {
+background: rgba(245, 158, 11, 0.15);
+color: #f59e0b;
+border: 1px solid rgba(245, 158, 11, 0.3);
+}
+.badge-danger {
+background: rgba(239, 68, 68, 0.15);
+color: #ef4444;
+border: 1px solid rgba(239, 68, 68, 0.3);
+}
+.table-row-hover:hover {
+background: rgba(99, 102, 241, 0.08);
+}
+.icon-float {
+animation: iconFloat 3s ease-in-out infinite;
+}
+@keyframes iconFloat {
+0%, 100% { transform: translateY(0); }
+50% { transform: translateY(-6px); }
+}
+.scroll-indicator {
+position: absolute;
+bottom: 2rem;
+left: 50%;
+transform: translateX(-50%);
+animation: scrollBounce 2s ease-in-out infinite;
+}
+@keyframes scrollBounce {
+0%, 100% { transform: translateX(-50%) translateY(0); }
+50% { transform: translateX(-50%) translateY(12px); }
+}
+.section-divider {
+height: 1px;
+background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+}
+.team-member-card {
+transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+cursor: pointer;
+}
+.team-member-card:hover {
+transform: translateY(-8px);
+box-shadow: 0 20px 60px rgba(99, 102, 241, 0.25);
+border-color: rgba(99, 102, 241, 0.5);
+}
+.team-member-card .avatar {
+transition: all 0.4s ease;
+}
+.team-member-card:hover .avatar {
+transform: scale(1.1);
+}
+.tooltip {
+position: relative;
+}
+.tooltip::before {
+content: attr(data-tooltip);
+position: absolute;
+bottom: 100%;
+left: 50%;
+transform: translateX(-50%) translateY(-8px);
+background: #1a1a25;
+padding: 0.5rem 1rem;
+border-radius: 8px;
+font-size: 0.75rem;
+white-space: nowrap;
+opacity: 0;
+visibility: hidden;
+transition: all 0.3s ease;
+border: 1px solid rgba(255, 255, 255, 0.1);
+z-index: 50;
+}
+.tooltip:hover::before {
+opacity: 1;
+visibility: visible;
+transform: translateX(-50%) translateY(-4px);
+}
+::selection {
+background: rgba(99, 102, 241, 0.3);
+color: #ffffff;
+}
+::-webkit-scrollbar {
+width: 8px;
+}
+::-webkit-scrollbar-track {
+background: #0a0a0f;
+}
+::-webkit-scrollbar-thumb {
+background: rgba(99, 102, 241, 0.5);
+border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+background: rgba(99, 102, 241, 0.7);
+}
+.reveal-text {
+clip-path: polygon(0 0, 100% 0, 100% 100%, 0% 100%);
+}
+.counter {
+font-variant-numeric: tabular-nums;
+}
+.glow-hover:hover {
+box-shadow: 0 0 60px rgba(99, 102, 241, 0.3);
+}
+.rotate-on-hover:hover {
+transform: rotate(5deg) scale(1.05);
+}
+</style>
+</head>
+<body>
+<!-- Background Blobs -->
+<div class="fixed inset-0 overflow-hidden">
+<div class="blob blob-1"></div>
+<div class="blob blob-2"></div>
+<div class="blob blob-3"></div>
+</div>
+<!-- Scroll Progress -->
+<div class="fixed top-0 left-0 h-1 bg-gradient-to-r from-primary via-secondary to-accent z-50 transition-all duration-100" id="scrollProgress" style="width: 0%"></div>
+<!-- Navigation -->
+<nav class="fixed top-0 left-0 right-0 z-40 transition-all duration-300" id="navbar">
+<div class="max-w-7xl mx-auto px-6 py-4">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-xl bg-gradient-to-br from-primary to-secondary flex items-center justify-center glow-hover overflow-hidden">
+<img src="https://i.ibb.co/7JGLWzSY/Altice-10457-removebg-preview.png" alt="Altice Logo" class="w-full h-full object-contain p-1">
+</div>
+<span class="font-display font-semibold text-xl">Altice Portugal</span>
+</div>
+<div class="hidden md:flex items-center gap-8">
+<a href="#overview" class="nav-link text-sm text-gray-400 hover:text-white transition-colors">Overview</a>
+<a href="#crisis" class="nav-link text-sm text-gray-400 hover:text-white transition-colors">Crisis</a>
+<a href="#financials" class="nav-link text-sm text-gray-400 hover:text-white transition-colors">Financials</a>
+<a href="#social" class="nav-link text-sm text-gray-400 hover:text-white transition-colors">Social</a>
+<a href="#team" class="nav-link text-sm text-gray-400 hover:text-white transition-colors">Team</a>
+<a href="#opportunities" class="nav-link text-sm text-gray-400 hover:text-white transition-colors">Opportunities</a>
+</div>
+<button class="md:hidden text-white" id="mobileMenuBtn">
+<svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+</svg>
+</button>
+</div>
+</div>
+<!-- Mobile Menu -->
+<div class="md:hidden hidden glass-strong" id="mobileMenu">
+<div class="px-6 py-4 space-y-4">
+<a href="#overview" class="block text-sm text-gray-400 hover:text-white transition-colors">Overview</a>
+<a href="#crisis" class="block text-sm text-gray-400 hover:text-white transition-colors">Crisis</a>
+<a href="#financials" class="block text-sm text-gray-400 hover:text-white transition-colors">Financials</a>
+<a href="#social" class="block text-sm text-gray-400 hover:text-white transition-colors">Social</a>
+<a href="#team" class="block text-sm text-gray-400 hover:text-white transition-colors">Team</a>
+<a href="#opportunities" class="block text-sm text-gray-400 hover:text-white transition-colors">Opportunities</a>
+</div>
+</div>
+</nav>
+<!-- Hero Section -->
+<section id="overview" class="min-h-screen flex items-center justify-center relative hero-grid pt-20">
+<div class="max-w-7xl mx-auto px-6 py-20 relative z-10">
+<div class="text-center mb-16">
+<span class="badge badge-primary mb-6 inline-flex">
+<span class="pulse-dot w-2 h-2 bg-primary rounded-full"></span>
+Strategic Analysis Report 2025-2028
+</span>
+<h1 class="font-display text-5xl md:text-7xl font-bold mb-6 leading-tight">
+Altice Portugal<br>
+<span class="gradient-text">Complete Strategic Review</span>
+</h1>
+<p class="text-gray-400 text-lg md:text-xl max-w-3xl mx-auto mb-12">
+Comprehensive analysis of Portugal's leading telecommunications provider facing the critical 2028 content rights transition.
+</p>
+</div>
+<!-- Stats Grid -->
+<div class="grid grid-cols-2 md:grid-cols-5 gap-4 md:gap-6">
+<div class="stat-card glass rounded-2xl p-6 text-center">
+<div class="text-3xl md:text-4xl font-display font-bold gradient-text mb-2 counter" data-target="2.9">€0B</div>
+<div class="text-sm text-gray-400">Annual Revenue</div>
+</div>
+<div class="stat-card glass rounded-2xl p-6 text-center">
+<div class="text-3xl md:text-4xl font-display font-bold gradient-text mb-2">57%</div>
+<div class="text-sm text-gray-400">Of Parent Company</div>
+</div>
+<div class="stat-card glass rounded-2xl p-6 text-center">
+<div class="text-3xl md:text-4xl font-display font-bold gradient-text mb-2">602.9K</div>
+<div class="text-sm text-gray-400">Social Followers</div>
+</div>
+<div class="stat-card glass rounded-2xl p-6 text-center">
+<div class="text-3xl md:text-4xl font-display font-bold text-accent mb-2">€120M</div>
+<div class="text-sm text-gray-400">Cost Increase After 2028</div>
+</div>
+<div class="stat-card glass rounded-2xl p-6 text-center col-span-2 md:col-span-1">
+<div class="text-3xl md:text-4xl font-display font-bold text-green-400 mb-2">€39-51M</div>
+<div class="text-sm text-gray-400">Digital Revenue Opportunity</div>
+</div>
+</div>
+<div class="scroll-indicator text-gray-500">
+<svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"/>
+</svg>
+</div>
+</div>
+</section>
+<div class="section-divider"></div>
+<!-- What is Altice Section -->
+<section class="py-24 relative">
+<div class="max-w-7xl mx-auto px-6">
+<div class="text-center mb-16">
+<h2 class="font-display text-4xl md:text-5xl font-bold mb-4">What is <span class="gradient-text">Altice Portugal?</span></h2>
+<p class="text-gray-400 text-lg max-w-2xl mx-auto">Let's start from the basics. Think of Altice Portugal as the biggest phone and TV company in Portugal.</p>
+</div>
+<div class="grid md:grid-cols-3 gap-6">
+<div class="card-hover glass rounded-2xl p-8">
+<div class="text-4xl mb-4 icon-float">📺</div>
+<h3 class="font-display text-xl font-semibold mb-3">Main Brand: MEO</h3>
+<p class="text-gray-400 text-sm mb-4">This is what most Portuguese people know. MEO provides TV, internet, and mobile phone services to millions of customers.</p>
+<ul class="space-y-2 text-sm text-gray-500">
+<li class="flex items-center gap-2"><span class="text-green-400">✓</span> Television packages</li>
+<li class="flex items-center gap-2"><span class="text-green-400">✓</span> Home internet (fiber)</li>
+<li class="flex items-center gap-2"><span class="text-green-400">✓</span> Mobile phone plans</li>
+</ul>
+</div>
+<div class="card-hover glass rounded-2xl p-8">
+<div class="text-4xl mb-4 icon-float">🌐</div>
+<h3 class="font-display text-xl font-semibold mb-3">SAPO Portal</h3>
+<p class="text-gray-400 text-sm mb-4">A web portal like Yahoo or MSN. People use it for news, email, and online services in Portugal.</p>
+<ul class="space-y-2 text-sm text-gray-500">
+<li class="flex items-center gap-2"><span class="text-green-400">✓</span> News and content</li>
+<li class="flex items-center gap-2"><span class="text-green-400">✓</span> Email services</li>
+<li class="flex items-center gap-2"><span class="text-green-400">✓</span> Online tools</li>
+</ul>
+</div>
+<div class="card-hover glass rounded-2xl p-8">
+<div class="text-4xl mb-4 icon-float">🎯</div>
+<h3 class="font-display text-xl font-semibold mb-3">moche (Youth)</h3>
+<p class="text-gray-400 text-sm mb-4">A brand made for young people (Gen Z). Think of it as the "cool" version of MEO for teenagers and young adults.</p>
+<ul class="space-y-2 text-sm text-gray-500">
+<li class="flex items-center gap-2"><span class="text-green-400">✓</span> Ages 18-24 focus</li>
+<li class="flex items-center gap-2"><span class="text-green-400">✓</span> Social media content</li>
+<li class="flex items-center gap-2"><span class="text-green-400">✓</span> Trending topics</li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+<div class="section-divider"></div>
+<!-- Crisis Section -->
+<section id="crisis" class="py-24 relative">
+<div class="max-w-7xl mx-auto px-6">
+<div class="text-center mb-16">
+<span class="badge badge-danger mb-4">⚠️ CRITICAL DEADLINE</span>
+<h2 class="font-display text-4xl md:text-5xl font-bold mb-4">The 2028 <span class="text-red-400">Content Crisis</span></h2>
+<p class="text-gray-400 text-lg max-w-2xl mx-auto">Government-mandated changes to football rights distribution will fundamentally alter MEO's competitive landscape</p>
+</div>
+<div class="grid md:grid-cols-2 gap-6 mb-8">
+<div class="glass rounded-2xl p-8 border-l-4 border-green-500 card-hover">
+<h3 class="font-display text-xl font-semibold mb-4 flex items-center gap-2">
+<span class="text-green-400">✅</span> Before June 2028
+</h3>
+<ul class="space-y-3 text-gray-400">
+<li class="flex items-start gap-3">
+<span class="text-green-400 mt-1">✓</span>
+<span>MEO has exclusive deals like FC Porto for €457.5 million over 10 years</span>
+</li>
+<li class="flex items-start gap-3">
+<span class="text-green-400 mt-1">✓</span>
+<span>Premium customers choose MEO because only MEO shows their favorite teams</span>
+</li>
+<li class="flex items-start gap-3">
+<span class="text-green-400 mt-1">✓</span>
+<span>Competitive advantage - MEO is the only place to watch certain matches</span>
+</li>
+</ul>
+</div>
+<div class="glass rounded-2xl p-8 border-l-4 border-red-500 card-hover">
+<h3 class="font-display text-xl font-semibold mb-4 flex items-center gap-3">
+<span class="text-red-400">❌</span> After June 2028
+</h3>
+<ul class="space-y-3 text-gray-400">
+<li class="flex items-start gap-3">
+<span class="text-red-400 mt-1">✗</span>
+<span>Government forces auction - All clubs must sell rights together in one big sale</span>
+</li>
+<li class="flex items-start gap-3">
+<span class="text-red-400 mt-1">✗</span>
+<span>Costs jump 66% - From €180M to €300M per year</span>
+</li>
+<li class="flex items-start gap-3">
+<span class="text-red-400 mt-1">✗</span>
+<span>Everyone gets same content - MEO loses its exclusive advantage</span>
+</li>
+</ul>
+</div>
+</div>
+<!-- Cost Flow -->
+<div class="glass rounded-2xl p-8">
+<h3 class="font-display text-xl font-semibold mb-6 text-center">The Cost Increase Explained</h3>
+<div class="flex flex-wrap justify-center items-center gap-4">
+<div class="glass-strong rounded-xl px-6 py-4 text-center min-w-[140px]">
+<div class="text-2xl font-display font-bold">€180M</div>
+<div class="text-xs text-gray-400 mt-1">Current Annual Cost</div>
+</div>
+<span class="text-accent text-2xl arrow-bounce">→</span>
+<div class="glass-strong rounded-xl px-6 py-4 text-center min-w-[140px] bg-gradient-to-br from-primary to-secondary">
+<div class="text-2xl font-display font-bold">+66%</div>
+<div class="text-xs text-gray-400 mt-1">Increase</div>
+</div>
+<span class="text-accent text-2xl arrow-bounce">→</span>
+<div class="glass-strong rounded-xl px-6 py-4 text-center min-w-[140px]">
+<div class="text-2xl font-display font-bold">€300M</div>
+<div class="text-xs text-gray-400 mt-1">New Annual Cost</div>
+</div>
+<span class="text-accent text-2xl">=</span>
+<div class="glass-strong rounded-xl px-6 py-4 text-center min-w-[140px] border border-red-500/30">
+<div class="text-2xl font-display font-bold text-red-400">€120M</div>
+<div class="text-xs text-gray-400 mt-1">Annual Increase</div>
+</div>
+</div>
+</div>
+<!-- Ring-Fencing -->
+<div class="glass rounded-2xl p-8 mt-6">
+<h3 class="font-display text-xl font-semibold mb-4">🔒 Why Ring-Fencing Matters</h3>
+<p class="text-gray-400 mb-6">Altice Portugal was restructured in late 2025 as an "unrestricted subsidiary" - financially separated from the parent company.</p>
+<div class="grid md:grid-cols-2 gap-6">
+<div class="glass-strong rounded-xl p-5 card-hover">
+<h4 class="font-semibold text-green-400 mb-2">✓ Survival Strategy</h4>
+<p class="text-sm text-gray-400">Protects Portugal operations from parent's €8B debt burden; secures €2.0B borrowing capacity for 2028 auction</p>
+</div>
+<div class="glass-strong rounded-xl p-5 card-hover">
+<h4 class="font-semibold text-secondary mb-2">✓ M&A Exit Strategy</h4>
+<p class="text-sm text-gray-400">Clean balance sheet makes Altice Portugal attractive acquisition target for telecom giants like STC or Iliad</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<div class="section-divider"></div>
+<!-- Financials Section -->
+<section id="financials" class="py-24 relative">
+<div class="max-w-7xl mx-auto px-6">
+<div class="text-center mb-16">
+<h2 class="font-display text-4xl md:text-5xl font-bold mb-4">Financial <span class="gradient-text">Situation</span></h2>
+<p class="text-gray-400 text-lg max-w-2xl mx-auto">Let's break down the money. What does Altice Portugal have, and what problems do they face?</p>
+</div>
+<div class="grid md:grid-cols-2 gap-6 mb-8">
+<div class="glass rounded-2xl p-8 card-hover">
+<h3 class="font-display text-xl font-semibold mb-6 flex items-center gap-2">
+<span class="text-green-400">💰</span> Assets (Money Available)
+</h3>
+<div class="space-y-4">
+<div class="flex justify-between items-center py-3 border-b border-white/5">
+<span class="text-gray-400">Debt Capacity</span>
+<span class="font-display font-semibold text-green-400">€2.0B</span>
+</div>
+<div class="flex justify-between items-center py-3 border-b border-white/5">
+<span class="text-gray-400">Private Financing</span>
+<span class="font-display font-semibold text-green-400">€750M</span>
+</div>
+<div class="flex justify-between items-center py-3">
+<span class="text-gray-400">Annual Revenue</span>
+<span class="font-display font-semibold text-green-400">€2.9B</span>
+</div>
+</div>
+</div>
+<div class="glass rounded-2xl p-8 card-hover">
+<h3 class="font-display text-xl font-semibold mb-6 flex items-center gap-2">
+<span class="text-red-400">⚠️</span> Liabilities (Money Problems)
+</h3>
+<div class="space-y-4">
+<div class="flex justify-between items-center py-3 border-b border-white/5">
+<span class="text-gray-400">Underwater Sports Contracts</span>
+<span class="font-display font-semibold text-red-400">€237.1M</span>
+</div>
+<div class="flex justify-between items-center py-3 border-b border-white/5">
+<span class="text-gray-400">Parent Company Debt</span>
+<span class="font-display font-semibold text-red-400">€8B+</span>
+</div>
+<div class="flex justify-between items-center py-3">
+<span class="text-gray-400">Post-2028 Cost Increase</span>
+<span class="font-display font-semibold text-red-400">€120M/yr</span>
+</div>
+</div>
+</div>
+</div>
+<div class="glass rounded-2xl p-8">
+<h3 class="font-display text-xl font-semibold mb-4">The Bottom Line</h3>
+<p class="text-gray-400 mb-6">The company has enough money to compete in the 2028 auction, BUT their current sports deals actually lose money. They need to find new ways to make sports content profitable.</p>
+<div class="flex flex-wrap gap-3">
+<span class="badge badge-success">✓ Can afford auction</span>
+<span class="badge badge-danger">✗ Current deals lose money</span>
+<span class="badge badge-warning">⚠ Need new revenue streams</span>
+</div>
+</div>
+</div>
+</section>
+<div class="section-divider"></div>
+<!-- Social Media Section -->
+<section id="social" class="py-24 relative">
+<div class="max-w-7xl mx-auto px-6">
+<div class="text-center mb-16">
+<h2 class="font-display text-4xl md:text-5xl font-bold mb-4">Social Media <span class="gradient-text">Performance</span></h2>
+<p class="text-gray-400 text-lg max-w-2xl mx-auto">Comprehensive breakdown of MEO's social media presence across 8 accounts</p>
+</div>
+<!-- Platform Cards -->
+<div class="grid md:grid-cols-4 gap-4 mb-8">
+<div class="glass rounded-2xl p-6 text-center card-hover">
+<div class="text-4xl mb-3">📷</div>
+<div class="text-2xl font-display font-bold gradient-text">464,300</div>
+<div class="text-sm text-gray-400 mb-2">Instagram</div>
+<span class="badge badge-danger text-xs">53.4% fake followers</span>
+</div>
+<div class="glass rounded-2xl p-6 text-center card-hover">
+<div class="text-4xl mb-3">🎵</div>
+<div class="text-2xl font-display font-bold gradient-text">84,900</div>
+<div class="text-sm text-gray-400 mb-2">TikTok</div>
+<span class="badge badge-success text-xs">5.5x better than Instagram</span>
+</div>
+<div class="glass rounded-2xl p-6 text-center card-hover">
+<div class="text-4xl mb-3">▶️</div>
+<div class="text-2xl font-display font-bold gradient-text">53,700</div>
+<div class="text-sm text-gray-400 mb-2">YouTube</div>
+<span class="badge badge-success text-xs">505x ROI on paid ads</span>
+</div>
+<div class="glass rounded-2xl p-6 text-center border-2 border-primary/50 card-hover">
+<div class="text-4xl mb-3">📊</div>
+<div class="text-2xl font-display font-bold gradient-text">602,900</div>
+<div class="text-sm text-gray-400 mb-2">TOTAL</div>
+<span class="badge badge-warning text-xs">Real audience 46% smaller</span>
+</div>
+</div>
+<!-- ROI Table -->
+<div class="glass rounded-2xl p-8 mb-8 overflow-x-auto">
+<h3 class="font-display text-xl font-semibold mb-6">💰 Paid Advertising ROI by Platform</h3>
+<table class="w-full">
+<thead>
+<tr class="text-left text-sm text-gray-400 border-b border-white/10">
+<th class="pb-4 font-medium">Platform</th>
+<th class="pb-4 font-medium">Account</th>
+<th class="pb-4 font-medium">Paid Engagement</th>
+<th class="pb-4 font-medium">Paid Views</th>
+<th class="pb-4 font-medium">ROI Multiplier</th>
+</tr>
+</thead>
+<tbody class="text-sm">
+<tr class="table-row-hover border-b border-white/5">
+<td class="py-4">YouTube</td>
+<td class="py-4">@MEOpt</td>
+<td class="py-4 text-green-400">4262.50%</td>
+<td class="py-4 text-green-400">11879.95%</td>
+<td class="py-4 font-semibold text-green-400">505.67x ⭐</td>
+</tr>
+<tr class="table-row-hover border-b border-white/5">
+<td class="py-4">Instagram</td>
+<td class="py-4">@moche</td>
+<td class="py-4 text-green-400">402.82%</td>
+<td class="py-4 text-green-400">170.60%</td>
+<td class="py-4 font-semibold">4.87x</td>
+</tr>
+<tr class="table-row-hover border-b border-white/5">
+<td class="py-4">TikTok</td>
+<td class="py-4">@meo_oficial</td>
+<td class="py-4 text-red-400">42.28%</td>
+<td class="py-4 text-red-400">121.09%</td>
+<td class="py-4 font-semibold text-red-400">-0.49x ❌</td>
+</tr>
+<tr class="table-row-hover">
+<td class="py-4">TikTok</td>
+<td class="py-4">@moche_tiktok</td>
+<td class="py-4 text-red-400">216.94%</td>
+<td class="py-4 text-red-400">25.45%</td>
+<td class="py-4 font-semibold text-red-400">-1.88x ❌</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Audience Demographics -->
+<div class="grid md:grid-cols-2 gap-6">
+<div class="glass rounded-2xl p-8">
+<h3 class="font-display text-xl font-semibold mb-6">Age Distribution</h3>
+<div class="space-y-4">
+<div>
+<div class="flex justify-between text-sm mb-2">
+<span class="text-gray-400">18-24</span>
+<span class="font-semibold">40.88%</span>
+</div>
+<div class="h-2 bg-white/10 rounded-full overflow-hidden">
+<div class="h-full bg-gradient-to-r from-primary to-secondary rounded-full progress-bar-fill" style="width: 0%" data-width="40.88%"></div>
+</div>
+</div>
+<div>
+<div class="flex justify-between text-sm mb-2">
+<span class="text-gray-400">25-34</span>
+<span class="font-semibold">37.82%</span>
+</div>
+<div class="h-2 bg-white/10 rounded-full overflow-hidden">
+<div class="h-full bg-gradient-to-r from-primary to-secondary rounded-full progress-bar-fill" style="width: 0%" data-width="37.82%"></div>
+</div>
+</div>
+<div>
+<div class="flex justify-between text-sm mb-2">
+<span class="text-gray-400">35-44</span>
+<span class="font-semibold">15.23%</span>
+</div>
+<div class="h-2 bg-white/10 rounded-full overflow-hidden">
+<div class="h-full bg-gradient-to-r from-primary to-secondary rounded-full progress-bar-fill" style="width: 0%" data-width="15.23%"></div>
+</div>
+</div>
+<div>
+<div class="flex justify-between text-sm mb-2">
+<span class="text-gray-400">45+</span>
+<span class="font-semibold">6.07%</span>
+</div>
+<div class="h-2 bg-white/10 rounded-full overflow-hidden">
+<div class="h-full bg-gradient-to-r from-primary to-secondary rounded-full progress-bar-fill" style="width: 0%" data-width="6.07%"></div>
+</div>
+</div>
+</div>
+</div>
+<div class="glass rounded-2xl p-8">
+<h3 class="font-display text-xl font-semibold mb-6">Gender Distribution</h3>
+<div class="space-y-6">
+<div>
+<div class="flex justify-between text-sm mb-2">
+<span class="text-gray-400">Male</span>
+<span class="font-semibold">62.5%</span>
+</div>
+<div class="h-3 bg-white/10 rounded-full overflow-hidden">
+<div class="h-full bg-gradient-to-r from-blue-500 to-blue-600 rounded-full progress-bar-fill" style="width: 0%" data-width="62.5%"></div>
+</div>
+</div>
+<div>
+<div class="flex justify-between text-sm mb-2">
+<span class="text-gray-400">Female</span>
+<span class="font-semibold">37.5%</span>
+</div>
+<div class="h-3 bg-white/10 rounded-full overflow-hidden">
+<div class="h-full bg-gradient-to-r from-pink-500 to-pink-600 rounded-full progress-bar-fill" style="width: 0%" data-width="37.5%"></div>
+</div>
+</div>
+<div class="glass-strong rounded-xl p-4 mt-4">
+<p class="text-sm text-green-400">🎯 MAJOR OPPORTUNITY: Female audiences engage 2.44x more than male audiences</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<div class="section-divider"></div>
+<!-- Team Section -->
+<section id="team" class="py-24 relative">
+<div class="max-w-7xl mx-auto px-6">
+<div class="glass rounded-3xl p-8 md:p-12 bg-gradient-to-br from-primary/10 to-secondary/10">
+<div class="grid md:grid-cols-2 gap-8 mb-8">
+<div class="rounded-2xl overflow-hidden glow-hover">
+<img src="https://image.qwenlm.ai/public_source/da82afbb-52b8-4ca5-bb99-01502fb9356f/1d54ad7a2-b7d1-4b55-a144-3f494b4bea62.png" alt="Altice Portugal Team" class="w-full h-full object-cover rotate-on-hover transition-transform duration-500">
+</div>
+<div class="flex flex-col justify-center">
+<h2 class="font-display text-3xl md:text-4xl font-bold mb-4">👥 Key Stakeholders</h2>
+<p class="text-gray-400 mb-6">Complete directory of Altice Portugal's key team members with their professional profiles and department information.</p>
+<div class="flex gap-8">
+<div class="text-center">
+<div class="text-3xl font-display font-bold text-primary counter" data-target="11">11</div>
+<div class="text-sm text-gray-400">Team Members</div>
+</div>
+<div class="text-center">
+<div class="text-3xl font-display font-bold text-primary">4</div>
+<div class="text-sm text-gray-400">Departments</div>
+</div>
+<div class="text-center">
+<div class="text-3xl font-display font-bold text-primary">100%</div>
+<div class="text-sm text-gray-400">Portugal Based</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Team Grid -->
+<div class="grid md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 mb-6">
+<!-- Team Member 1 -->
+<div class="team-member-card glass rounded-xl p-5">
+<div class="flex items-center gap-4 mb-3">
+<div class="w-12 h-12 rounded-full bg-gradient-to-br from-primary to-secondary flex items-center justify-center avatar">
+<span class="text-white font-bold text-sm">MA</span>
+</div>
+<div>
+<h4 class="font-semibold text-sm">Manuel Albuquerque</h4>
+<p class="text-xs text-gray-400">Altice Portugal</p>
+</div>
+</div>
+<div class="space-y-2 text-xs text-gray-400">
+<p class="flex items-center gap-2">📍 2785-208, Portugal</p>
+<a href="https://pt.linkedin.com/in/manuel-albuquerque-26b80923a" target="_blank" class="text-primary hover:text-secondary transition-colors flex items-center gap-1">
+<svg class="w-3 h-3" fill="currentColor" viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+View Profile
+</a>
+</div>
+</div>
+<!-- Team Member 2 -->
+<div class="team-member-card glass rounded-xl p-5">
+<div class="flex items-center gap-4 mb-3">
+<div class="w-12 h-12 rounded-full bg-gradient-to-br from-secondary to-accent flex items-center justify-center avatar">
+<span class="text-white font-bold text-sm">LC</span>
+</div>
+<div>
+<h4 class="font-semibold text-sm">Luis Correia</h4>
+<p class="text-xs text-gray-400">Systems Engineer</p>
+</div>
+</div>
+<div class="space-y-2 text-xs text-gray-400">
+<p class="flex items-center gap-2">📍 Coimbra</p>
+<span class="badge badge-primary text-xs">Technology</span>
+<a href="https://www.linkedin.com/pub/dir/Luís/Correia" target="_blank" class="text-primary hover:text-secondary transition-colors flex items-center gap-1">
+<svg class="w-3 h-3" fill="currentColor" viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+View Profile
+</a>
+</div>
+</div>
+<!-- Team Member 3 -->
+<div class="team-member-card glass rounded-xl p-5">
+<div class="flex items-center gap-4 mb-3">
+<div class="w-12 h-12 rounded-full bg-gradient-to-br from-accent to-primary flex items-center justify-center avatar">
+<span class="text-white font-bold text-sm">PD</span>
+</div>
+<div>
+<h4 class="font-semibold text-sm">Pedro Dias</h4>
+<p class="text-xs text-gray-400">Senior TV Product Owner</p>
+</div>
+</div>
+<div class="space-y-2 text-xs text-gray-400">
+<p class="flex items-center gap-2">📍 Lisboa</p>
+<span class="badge badge-primary text-xs">Product/TV</span>
+<a href="https://pt.linkedin.com/in/pedro-dias-4a66523" target="_blank" class="text-primary hover:text-secondary transition-colors flex items-center gap-1">
+<svg class="w-3 h-3" fill="currentColor" viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+View Profile
+</a>
+</div>
+</div>
+<!-- Team Member 4 -->
+<div class="team-member-card glass rounded-xl p-5">
+<div class="flex items-center gap-4 mb-3">
+<div class="w-12 h-12 rounded-full bg-gradient-to-br from-primary to-accent flex items-center justify-center avatar">
+<span class="text-white font-bold text-sm">AA</span>
+</div>
+<div>
+<h4 class="font-semibold text-sm">André dos Reis Almeida</h4>
+<p class="text-xs text-gray-400">Head of Product Strategy</p>
+</div>
+</div>
+<div class="space-y-2 text-xs text-gray-400">
+<p class="flex items-center gap-2">📍 Lisboa</p>
+<span class="badge badge-primary text-xs">Product Strategy</span>
+<a href="https://pt.linkedin.com/in/andrealmeidacorreia" target="_blank" class="text-primary hover:text-secondary transition-colors flex items-center gap-1">
+<svg class="w-3 h-3" fill="currentColor" viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+View Profile
+</a>
+</div>
+</div>
+<!-- Team Member 5 -->
+<div class="team-member-card glass rounded-xl p-5">
+<div class="flex items-center gap-4 mb-3">
+<div class="w-12 h-12 rounded-full bg-gradient-to-br from-secondary to-primary flex items-center justify-center avatar">
+<span class="text-white font-bold text-sm">EF</span>
+</div>
+<div>
+<h4 class="font-semibold text-sm">Emanuel Fernandes</h4>
+<p class="text-xs text-gray-400">Product Manager</p>
+</div>
+</div>
+<div class="space-y-2 text-xs text-gray-400">
+<p class="flex items-center gap-2">📍 Lisboa</p>
+<span class="badge badge-primary text-xs">MEO/Altice Labs</span>
+<a href="https://pt.linkedin.com/in/emanuelmfernandes" target="_blank" class="text-primary hover:text-secondary transition-colors flex items-center gap-1">
+<svg class="w-3 h-3" fill="currentColor" viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+View Profile
+</a>
+</div>
+</div>
+<!-- Team Member 6 -->
+<div class="team-member-card glass rounded-xl p-5">
+<div class="flex items-center gap-4 mb-3">
+<div class="w-12 h-12 rounded-full bg-gradient-to-br from-accent to-secondary flex items-center justify-center avatar">
+<span class="text-white font-bold text-sm">PF</span>
+</div>
+<div>
+<h4 class="font-semibold text-sm">Paulo Fernandes</h4>
+<p class="text-xs text-gray-400">Altice Portugal</p>
+</div>
+</div>
+<div class="space-y-2 text-xs text-gray-400">
+<p class="flex items-center gap-2">📍 Lisboa</p>
+<span class="badge badge-primary text-xs">Altice Portugal</span>
+<a href="https://pt.linkedin.com/in/paulo-fernandes-17b530180" target="_blank" class="text-primary hover:text-secondary transition-colors flex items-center gap-1">
+<svg class="w-3 h-3" fill="currentColor" viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+View Profile
+</a>
+</div>
+</div>
+<!-- Team Member 7 -->
+<div class="team-member-card glass rounded-xl p-5">
+<div class="flex items-center gap-4 mb-3">
+<div class="w-12 h-12 rounded-full bg-gradient-to-br from-primary to-secondary flex items-center justify-center avatar">
+<span class="text-white font-bold text-sm">LG</span>
+</div>
+<div>
+<h4 class="font-semibold text-sm">Luis Gueifao</h4>
+<p class="text-xs text-gray-400">Engineer</p>
+</div>
+</div>
+<div class="space-y-2 text-xs text-gray-400">
+<p class="flex items-center gap-2">📍 Lisbon</p>
+<span class="badge badge-primary text-xs">Portugal Telecom</span>
+<a href="https://rocketreach.co/luis-gueifao-email_50732068" target="_blank" class="text-primary hover:text-secondary transition-colors flex items-center gap-1">
+<svg class="w-3 h-3" fill="currentColor" viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+View Profile
+</a>
+</div>
+</div>
+<!-- Team Member 8 -->
+<div class="team-member-card glass rounded-xl p-5">
+<div class="flex items-center gap-4 mb-3">
+<div class="w-12 h-12 rounded-full bg-gradient-to-br from-secondary to-accent flex items-center justify-center avatar">
+<span class="text-white font-bold text-sm">FG</span>
+</div>
+<div>
+<h4 class="font-semibold text-sm">Fernando Guerra</h4>
+<p class="text-xs text-gray-400">Altice Portugal</p>
+</div>
+</div>
+<div class="space-y-2 text-xs text-gray-400">
+<p class="flex items-center gap-2">📍 Portugal</p>
+<span class="badge badge-primary text-xs">Altice Portugal</span>
+<a href="https://pt.linkedin.com/in/fernando-guerra-3809b9a1" target="_blank" class="text-primary hover:text-secondary transition-colors flex items-center gap-1">
+<svg class="w-3 h-3" fill="currentColor" viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+View Profile
+</a>
+</div>
+</div>
+<!-- Team Member 9 -->
+<div class="team-member-card glass rounded-xl p-5">
+<div class="flex items-center gap-4 mb-3">
+<div class="w-12 h-12 rounded-full bg-gradient-to-br from-accent to-primary flex items-center justify-center avatar">
+<span class="text-white font-bold text-sm">JJ</span>
+</div>
+<div>
+<h4 class="font-semibold text-sm">Jorge Jardim</h4>
+<p class="text-xs text-gray-400">Altice Portugal</p>
+</div>
+</div>
+<div class="space-y-2 text-xs text-gray-400">
+<p class="flex items-center gap-2">📍 Lisboa e Região</p>
+<span class="badge badge-primary text-xs">Altice Portugal</span>
+<a href="https://pt.linkedin.com/in/joão-jorge-52724b19b" target="_blank" class="text-primary hover:text-secondary transition-colors flex items-center gap-1">
+<svg class="w-3 h-3" fill="currentColor" viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+View Profile
+</a>
+</div>
+</div>
+<!-- Team Member 10 -->
+<div class="team-member-card glass rounded-xl p-5">
+<div class="flex items-center gap-4 mb-3">
+<div class="w-12 h-12 rounded-full bg-gradient-to-br from-primary to-accent flex items-center justify-center avatar">
+<span class="text-white font-bold text-sm">SR</span>
+</div>
+<div>
+<h4 class="font-semibold text-sm">Sergio Raposo</h4>
+<p class="text-xs text-gray-400">Software Developer</p>
+</div>
+</div>
+<div class="space-y-2 text-xs text-gray-400">
+<p class="flex items-center gap-2">📍 Lisboa</p>
+<span class="badge badge-primary text-xs">Altice Portugal</span>
+<a href="https://pt.linkedin.com/in/hraposo98" target="_blank" class="text-primary hover:text-secondary transition-colors flex items-center gap-1">
+<svg class="w-3 h-3" fill="currentColor" viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+View Profile
+</a>
+</div>
+</div>
+<!-- Team Member 11 -->
+<div class="team-member-card glass rounded-xl p-5">
+<div class="flex items-center gap-4 mb-3">
+<div class="w-12 h-12 rounded-full bg-gradient-to-br from-secondary to-primary flex items-center justify-center avatar">
+<span class="text-white font-bold text-sm">JR</span>
+</div>
+<div>
+<h4 class="font-semibold text-sm">José Rola</h4>
+<p class="text-xs text-gray-400">Altice Portugal</p>
+</div>
+</div>
+<div class="space-y-2 text-xs text-gray-400">
+<p class="flex items-center gap-2">📍 Lisboa</p>
+<span class="badge badge-primary text-xs">Altice Portugal</span>
+<a href="https://pt.linkedin.com/in/jose-rola-73619975" target="_blank" class="text-primary hover:text-secondary transition-colors flex items-center gap-1">
+<svg class="w-3 h-3" fill="currentColor" viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+View Profile
+</a>
+</div>
+</div>
+</div>
+<div class="glass-strong rounded-xl p-4">
+<p class="text-xs text-gray-400">
+<strong class="text-accent">⚠️ Disclaimer:</strong> LinkedIn profile information is self-reported and may change over time. For the most accurate information, we recommend searching directly on LinkedIn or contacting Altice Portugal's HR department.
+</p>
+</div>
+</div>
+</div>
+</section>
+<div class="section-divider"></div>
+<!-- Opportunities Section -->
+<section id="opportunities" class="py-24 relative">
+<div class="max-w-7xl mx-auto px-6">
+<div class="text-center mb-16">
+<span class="badge badge-success mb-4">💡 GROWTH POTENTIAL</span>
+<h2 class="font-display text-4xl md:text-5xl font-bold mb-4">5 Strategic <span class="gradient-text">Opportunities</span></h2>
+</div>
+<div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+<div class="card-hover glass rounded-2xl p-8 relative overflow-hidden">
+<span class="absolute top-4 right-4 text-6xl font-display font-bold text-white/5">1</span>
+<h3 class="font-display text-xl font-semibold mb-3">AI Clip Monetization</h3>
+<p class="text-gray-400 text-sm mb-4">Use AI to automatically create sports highlight clips and sell them globally. This can offset 33-43% of the €120M cost increase.</p>
+<div class="flex flex-wrap gap-2">
+<span class="badge badge-success text-xs">€39-51M Revenue</span>
+<span class="badge badge-primary text-xs">15x Faster</span>
+<span class="badge badge-secondary text-xs">200M Reach</span>
+</div>
+</div>
+<div class="card-hover glass rounded-2xl p-8 relative overflow-hidden">
+<span class="absolute top-4 right-4 text-6xl font-display font-bold text-white/5">2</span>
+<h3 class="font-display text-xl font-semibold mb-3">Female Audience Growth</h3>
+<p class="text-gray-400 text-sm mb-4">Women engage 2.44x more than men, but MEO creates mostly male-focused sports content. This is a huge untapped market.</p>
+<div class="flex flex-wrap gap-2">
+<span class="badge badge-success text-xs">2.44x Engagement</span>
+<span class="badge badge-primary text-xs">15-20% ARPU</span>
+<span class="badge badge-secondary text-xs">3 Phases</span>
+</div>
+</div>
+<div class="card-hover glass rounded-2xl p-8 relative overflow-hidden">
+<span class="absolute top-4 right-4 text-6xl font-display font-bold text-white/5">3</span>
+<h3 class="font-display text-xl font-semibold mb-3">Platform Optimization</h3>
+<p class="text-gray-400 text-sm mb-4">Same content performs 36x differently across platforms. Optimize each platform for its strength.</p>
+<div class="flex flex-wrap gap-2">
+<span class="badge badge-success text-xs">TikTok: Organic</span>
+<span class="badge badge-primary text-xs">YouTube: 50%</span>
+<span class="badge badge-warning text-xs">Clean IG</span>
+</div>
+</div>
+<div class="card-hover glass rounded-2xl p-8 relative overflow-hidden">
+<span class="absolute top-4 right-4 text-6xl font-display font-bold text-white/5">4</span>
+<h3 class="font-display text-xl font-semibold mb-3">B2B Enterprise</h3>
+<p class="text-gray-400 text-sm mb-4">Government contract grew 500% in one year. Businesses will pay premium for sports content.</p>
+<div class="flex flex-wrap gap-2">
+<span class="badge badge-success text-xs">€3-5M Revenue</span>
+<span class="badge badge-primary text-xs">500% Growth</span>
+<span class="badge badge-secondary text-xs">1,200+ Targets</span>
+</div>
+</div>
+<div class="card-hover glass rounded-2xl p-8 relative overflow-hidden">
+<span class="absolute top-4 right-4 text-6xl font-display font-bold text-white/5">5</span>
+<h3 class="font-display text-xl font-semibold mb-3">Geographic Arbitrage</h3>
+<p class="text-gray-400 text-sm mb-4">Use Atlantic cables to reach Brazil/Africa diaspora with rights-compliant content tiers.</p>
+<div class="flex flex-wrap gap-2">
+<span class="badge badge-success text-xs">€2-3M Revenue</span>
+<span class="badge badge-primary text-xs">53% International</span>
+<span class="badge badge-secondary text-xs">3 Tiers</span>
+</div>
+</div>
+<div class="card-hover glass rounded-2xl p-8 relative overflow-hidden flex flex-col justify-center items-center text-center">
+<span class="text-4xl mb-4">🎯</span>
+<h3 class="font-display text-xl font-semibold mb-2">Total Opportunity</h3>
+<p class="text-gray-400 text-sm mb-4">Combined potential revenue from all initiatives</p>
+<div class="text-3xl font-display font-bold gradient-text">€50-65M</div>
+<div class="text-sm text-gray-400">Annual Revenue Potential</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Footer -->
+<footer class="py-16 border-t border-white/10">
+<div class="max-w-7xl mx-auto px-6">
+<div class="flex flex-col md:flex-row justify-between items-center gap-6 mb-8">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-xl bg-gradient-to-br from-primary to-secondary flex items-center justify-center overflow-hidden">
+<img src="https://i.ibb.co/7JGLWzSY/Altice-10457-removebg-preview.png" alt="Altice Logo" class="w-full h-full object-contain p-1">
+</div>
+<span class="font-display font-semibold text-xl">Altice Portugal</span>
+</div>
+<div class="text-center md:text-right">
+<p class="text-sm text-gray-400">Strategic Analysis Report 2025-2028</p>
+<p class="text-sm text-gray-400">Prepared for Senior Leadership</p>
+<p class="text-sm text-gray-400">Powered by <span class="text-primary">Magnifi AI</span></p>
+</div>
+</div>
+<div class="section-divider mb-8"></div>
+<div class="text-center text-sm text-gray-500">
+<p>© 2025 Altice Portugal Strategic Analysis. Confidential - For Internal Use Only.</p>
+<p class="mt-2">Report generated using Magnifi AI based on publicly available material information</p>
+</div>
+</div>
+</footer>
+<script>
+gsap.registerPlugin(ScrollTrigger);
+// Scroll Progress
+window.addEventListener('scroll', () => {
+const scrollTop = window.scrollY;
+const scrollHeight = document.documentElement.scrollHeight - window.innerHeight;
+const scrollPercent = (scrollTop / scrollHeight) * 100;
+document.getElementById('scrollProgress').style.width = scrollPercent + '%';
+});
+// Navbar Scroll Effect
+window.addEventListener('scroll', () => {
+const navbar = document.getElementById('navbar');
+if (window.scrollY > 50) {
+navbar.classList.add('nav-scrolled');
+} else {
+navbar.classList.remove('nav-scrolled');
+}
+});
+// Mobile Menu Toggle
+document.getElementById('mobileMenuBtn').addEventListener('click', () => {
+const menu = document.getElementById('mobileMenu');
+menu.classList.toggle('hidden');
+});
+// Smooth Scroll
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+anchor.addEventListener('click', function(e) {
+e.preventDefault();
+const target = document.querySelector(this.getAttribute('href'));
+if (target) {
+target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+document.getElementById('mobileMenu').classList.add('hidden');
+}
+});
+});
+// GSAP Animations
+gsap.utils.toArray('.stat-card').forEach((card, i) => {
+gsap.from(card, {
+scrollTrigger: { trigger: card, start: 'top 85%' },
+y: 50, opacity: 0, duration: 0.6, delay: i * 0.1, ease: 'power3.out'
+});
+});
+gsap.utils.toArray('.card-hover').forEach((card, i) => {
+gsap.from(card, {
+scrollTrigger: { trigger: card, start: 'top 85%' },
+y: 50, opacity: 0, duration: 0.6, delay: i * 0.05, ease: 'power3.out'
+});
+});
+gsap.utils.toArray('.team-member-card').forEach((card, i) => {
+gsap.from(card, {
+scrollTrigger: { trigger: card, start: 'top 90%' },
+y: 30, opacity: 0, duration: 0.5, delay: i * 0.03, ease: 'power2.out'
+});
+});
+// Progress Bar Animation
+gsap.utils.toArray('.progress-bar-fill').forEach(bar => {
+gsap.to(bar, {
+scrollTrigger: { trigger: bar, start: 'top 85%' },
+width: bar.getAttribute('data-width'), duration: 1.5, ease: 'power2.out'
+});
+});
+// Section Headers Animation
+gsap.utils.toArray('section h2').forEach(header => {
+gsap.from(header, {
+scrollTrigger: { trigger: header, start: 'top 80%' },
+y: 30, opacity: 0, duration: 0.8, ease: 'power3.out'
+});
+});
+// Table Row Stagger
+gsap.utils.toArray('tbody tr').forEach((row, i) => {
+gsap.from(row, {
+scrollTrigger: { trigger: row, start: 'top 90%' },
+x: -20, opacity: 0, duration: 0.4, delay: i * 0.05, ease: 'power2.out'
+});
+});
+</script>
+</body>
+</html>
+
